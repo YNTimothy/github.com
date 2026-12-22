@@ -1,0 +1,18 @@
+record_id: G1-T-YYYYMMDD-001-v01
+campaign_id: YYYYMMDD_000
+gate: G1
+status: HOLD
+owner: 待填写
+approver: null
+recorded_at: "2026-01-01T00:00:00+08:00"
+artifact_refs:
+  - 00_topic/topic-card.md
+artifact_versions:
+  topic-card.md: v01
+evidence:
+  - 待填写
+open_items:
+  - 待填写
+waiver: null
+next_action: 待填写
+deadline: null

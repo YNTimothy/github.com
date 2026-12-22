@@ -1,0 +1,25 @@
+schema_version: 1
+
+# 示例模板。复制为 platform-rules.yaml 后按账号实际平台填写。
+# 未填写官方链接、核对日期和复核日期的规则不得作为发布依据。
+platforms:
+  - platform_id: douyin
+    name: 抖音
+    accounts: []
+    official_rules: []
+    verified_by: null
+    verified_at: null
+    next_review_at: null
+    local_notes:
+      required_disclosure: 待核对
+      technical_parameters: 待核对
+  - platform_id: xiaohongshu
+    name: 小红书
+    accounts: []
+    official_rules: []
+    verified_by: null
+    verified_at: null
+    next_review_at: null
+    local_notes:
+      required_disclosure: 待核对
+      technical_parameters: 待核对

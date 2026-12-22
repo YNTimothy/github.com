@@ -1,0 +1,37 @@
+schema_version: 1
+campaign_id: YYYYMMDD_000
+name: 待填写
+status: SIGNAL
+lane: standard
+account_id: example-main
+topic_id: null
+objective:
+  primary: 待填写
+  kpi: 待填写
+  target: null
+  experiment_variable: null
+platforms:
+  - douyin
+owner: 待填写
+deadline: null
+created_at: "2026-01-01T00:00:00+08:00"
+updated_at: null
+gate_status:
+  G0:
+    status: NOT_STARTED
+    record_ref: null
+  G1:
+    status: NOT_STARTED
+    record_ref: null
+  G2:
+    status: NOT_STARTED
+    record_ref: null
+  G3:
+    status: NOT_STARTED
+    record_ref: null
+  G4:
+    status: NOT_STARTED
+    record_ref: null
+  G5:
+    status: NOT_STARTED
+    record_ref: null

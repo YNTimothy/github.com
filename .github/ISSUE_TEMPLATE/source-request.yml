@@ -1,0 +1,43 @@
+name: 信息源新增或调整
+description: 登记新来源、修改采集方式或停用失效来源
+title: "[Radar Source] "
+labels: ["radar", "source"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: 来源名称和链接
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: 变更类型
+      options:
+        - 新增来源
+        - 修改频率或字段
+        - 切换访问方式
+        - 停用来源
+    validations:
+      required: true
+  - type: textarea
+    id: authorization
+    attributes:
+      label: 访问与使用依据
+      description: 说明官方 API、授权连接器、公开页面或人工录入方式，以及已知限制。不要填写密钥。
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: 可用字段与价值
+      description: 说明能获得哪些数据、适合哪类信号、不能证明什么。
+    validations:
+      required: true
+  - type: textarea
+    id: fallback
+    attributes:
+      label: 健康监控和替代来源
+      description: 如何发现失效，以及主来源不可用时采用什么替代来源。
+    validations:
+      required: true

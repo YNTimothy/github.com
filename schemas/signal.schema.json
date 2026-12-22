@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/signal.schema.json",
+  "title": "热点雷达信号",
+  "type": "object",
+  "required": [
+    "signal_id",
+    "captured_at",
+    "source_id",
+    "source_url",
+    "title",
+    "source_tier",
+    "metrics",
+    "capture_context"
+  ],
+  "properties": {
+    "signal_id": {"type": "string", "minLength": 1},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "source_id": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "format": "uri"},
+    "title": {"type": "string", "minLength": 1},
+    "summary": {"type": ["string", "null"]},
+    "author": {"type": ["string", "null"]},
+    "language": {"type": ["string", "null"]},
+    "region": {"type": ["string", "null"]},
+    "source_tier": {"type": "string", "enum": ["A", "B", "C"]},
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "unit"],
+        "properties": {
+          "value": {"type": "number"},
+          "unit": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "capture_context": {
+      "type": "object",
+      "required": ["method", "logged_in"],
+      "properties": {
+        "method": {"type": "string", "minLength": 1},
+        "logged_in": {"type": "boolean"},
+        "account_context": {"type": ["string", "null"]},
+        "region": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "snapshot_path": {"type": ["string", "null"]},
+    "snapshot_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "cluster_id": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

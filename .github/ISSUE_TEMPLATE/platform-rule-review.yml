@@ -1,0 +1,38 @@
+name: 平台规则复核
+description: 定期复核或应对平台规则变化
+title: "[Platform Review] "
+labels: ["platform-rules", "review"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: 平台和账号范围
+    validations:
+      required: true
+  - type: input
+    id: official
+    attributes:
+      label: 官方规则链接
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: 核对结果
+      description: 写明画幅、时长、编码、商业披露、敏感行业、AI 标识等变化，以及未变化项。
+    validations:
+      required: true
+  - type: input
+    id: verified_at
+    attributes:
+      label: 核对日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: input
+    id: next_review
+    attributes:
+      label: 下次复核日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true

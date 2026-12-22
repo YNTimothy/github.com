@@ -1,0 +1,46 @@
+name: SOP 修订
+description: 提出流程、角色、验收门或模板的结构性修改
+title: "[SOP] "
+labels: ["sop-change", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 当前问题
+      description: 说明哪条规则、步骤或示例失效或存在风险。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据或案例
+      description: 提供可公开的事实、脱敏案例、指标或官方链接；不要粘贴凭据和受限数据。
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 建议修改
+      description: 明确希望改成什么，并说明影响哪些阶段和角色。
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: 如何验证
+      description: 说明如何通过试运行、自动检查或实际结果确认修改有效。
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: 影响范围
+      multiple: true
+      options:
+        - 角色与权限
+        - 战略与产能
+        - 选题雷达
+        - 脚本和制作
+        - 验收门
+        - 发布和事故处理
+        - 数据与技术配置

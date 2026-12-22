@@ -8,6 +8,7 @@
 secrets/
 credentials/
 cookies/
+GitHub配置.txt
 
 # Temporary and system files
 *.tmp
@@ -15,4 +16,28 @@ cookies/
 Thumbs.db
 .DS_Store
 ~$*
+
+# Large media and application working files
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.aac
+*.psd
+*.aep
+*.prproj
+*.drp
+
+# Local exports and caches
+exports/
+rendered/
+cache/
+.cache/
+__pycache__/
+.pytest_cache/
+.venv/
 

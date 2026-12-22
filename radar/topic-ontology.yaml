@@ -1,0 +1,25 @@
+schema_version: 1
+version: 1
+
+# 初始词库。按账号、品类和受众持续维护。
+entities:
+  brands: []
+  products: []
+  competitors: []
+  people: []
+  organizations: []
+  places: []
+
+themes:
+  industries: []
+  categories: []
+  scenarios: []
+  pain_points: []
+  policy_and_events: []
+  seasonal_events: []
+
+aliases:
+  # canonical_name: [别名, 常见误称, 口语表达]
+  {}
+
+negative_keywords: []

@@ -1,0 +1,38 @@
+schema_version: 1
+
+# 复制为 accounts.local.yaml 后填写；不要在此文件保存账号密码、Cookie 或令牌。
+accounts:
+  - account_id: example-main
+    name: 示例主账号
+    status: active
+    platforms:
+      - platform: douyin
+        primary_format: vertical_short
+        role: reach_and_lead
+      - platform: xiaohongshu
+        primary_format: vertical_note_video
+        role: trust_and_save
+    positioning: 用一句话说明账号长期为谁解决什么问题
+    audiences:
+      - 核心受众描述
+      - 次要受众描述
+    business_goals:
+      primary: 主要商业或传播目标
+      secondary:
+        - 次要目标
+    content_pillars:
+      - 趋势解释
+      - 实用方法
+      - 产品证明
+      - 客户与品牌信任
+    prohibited_topics:
+      - 无法验证的高风险主张
+    disclosure_rules:
+      - 商业合作和 AI 生成内容按适用平台与法律要求披露
+    capacity:
+      daily_p0_slots: 1
+      active_standard_projects_wip_limit: 3
+      weekly_output_commitment: 5
+    owner: 待填写
+    reviewed_at: null
+    next_review_at: null

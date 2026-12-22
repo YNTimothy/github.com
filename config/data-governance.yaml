@@ -1,0 +1,38 @@
+schema_version: 1
+
+data_classes:
+  public:
+    description: 已公开发布且无额外限制的信息
+    storage: 可在仓库中保存引用或摘要
+  internal:
+    description: 日常团队资料和未公开工作稿
+    storage: 仅限获授权人员访问
+  confidential:
+    description: 未公开商业信息、预算、客户材料和合同
+    storage: 加密或受控存储，不进入普通 Git 仓库
+  restricted:
+    description: 凭据、个人敏感信息、未授权素材和需严格限制的数据
+    storage: 专用系统；不得进入仓库、提示词或日志
+
+retention:
+  radar_raw_snapshots_days: 180
+  campaign_records_days: 730
+  incident_evidence_days: 730
+  credentials: 禁止归档；使用专用系统并按需轮换
+  note: 实际期限需结合客户合同、法律义务和存储成本确认。
+
+backups:
+  strategy: 3-2-1
+  requirements:
+    - 原始素材、剪映工程和批准母版不依赖单一本地磁盘
+    - 至少保留一份离线或异地可恢复副本
+    - 每季度至少执行一次随机恢复测试并记录结果
+    - 仓库保存清单、授权状态和文件哈希，不提交大型媒体本体
+
+external_ai:
+  required_checks:
+    - 数据是否允许发送给该外部工具
+    - 工具条款是否允许当前商业用途
+    - 输入是否包含客户隐私、未公开商业信息或受限素材
+    - 输出是否记录到 ai-manifest.csv
+    - 是否需要人工修改或适用范围平台披露

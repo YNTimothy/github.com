@@ -1,0 +1,40 @@
+name: 发布或雷达事故
+description: 登记事实、权利、舆情、账号、数据或自动化事故
+title: "[Incident] "
+labels: ["incident", "triage"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 初始级别
+      options:
+        - S0 特别严重
+        - S1 严重
+        - S2 中等
+        - S3 一般
+        - 待评估
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: 已知事实
+      description: 只写已确认事实、时间和受影响版本；不要在公开 Issue 粘贴受限材料。
+    validations:
+      required: true
+  - type: textarea
+    id: containment
+    attributes:
+      label: 已采取的止血措施
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: 下一步与负责人
+    validations:
+      required: true
+  - type: input
+    id: incident_id
+    attributes:
+      label: 事故编号

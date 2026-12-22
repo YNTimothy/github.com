@@ -1,0 +1,10 @@
+schema_version: 1
+
+# 每个来源必须完成授权和可用性检查后再启用。
+# 字段：source_id/name/platform/region/tier/access_method/auth_mode/cadence/
+#       fields/limits/fallback_source/owner/last_success_at/status
+sources: []
+health_policy:
+  stale_after_missed_runs: 2
+  alert_channel: 待填写
+  require_fallback_for_p0_source: true

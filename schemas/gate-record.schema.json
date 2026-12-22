@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/gate-record.schema.json",
+  "title": "验收门记录",
+  "type": "object",
+  "required": [
+    "record_id",
+    "gate",
+    "status",
+    "owner",
+    "approver",
+    "recorded_at",
+    "artifact_refs",
+    "evidence"
+  ],
+  "properties": {
+    "record_id": {"type": "string", "minLength": 1},
+    "campaign_id": {"type": ["string", "null"]},
+    "gate": {
+      "type": "string",
+      "enum": ["G0", "G1", "G2", "G3", "G4", "G5"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "HOLD", "WAIVED"]
+    },
+    "owner": {"type": "string", "minLength": 1},
+    "approver": {"type": ["string", "null"]},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "artifact_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "artifact_versions": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "open_items": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "waiver": {
+      "type": ["object", "null"],
+      "required": ["reason", "approver", "scope", "expires_at"],
+      "properties": {
+        "reason": {"type": "string", "minLength": 1},
+        "approver": {"type": "string", "minLength": 1},
+        "scope": {"type": "string", "minLength": 1},
+        "expires_at": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "next_action": {"type": ["string", "null"]},
+    "deadline": {"type": ["string", "null"], "format": "date-time"}
+  },
+  "additionalProperties": false
+}

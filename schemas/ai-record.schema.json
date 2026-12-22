@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/ai-record.schema.json",
+  "title": "AI 使用记录",
+  "type": "object",
+  "required": [
+    "record_id",
+    "asset_id",
+    "tool_or_model",
+    "used_at",
+    "data_classification",
+    "output_ref",
+    "human_reviewed",
+    "disclosure_status"
+  ],
+  "properties": {
+    "record_id": {"type": "string", "minLength": 1},
+    "asset_id": {"type": "string", "minLength": 1},
+    "tool_or_model": {"type": "string", "minLength": 1},
+    "model_version": {"type": ["string", "null"]},
+    "used_at": {"type": "string", "format": "date-time"},
+    "purpose": {"type": ["string", "null"]},
+    "input_refs": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "data_classification": {
+      "type": "string",
+      "enum": ["public", "internal", "confidential", "restricted"]
+    },
+    "terms_reviewed": {"type": "boolean"},
+    "output_ref": {"type": "string", "minLength": 1},
+    "output_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "human_edits": {"type": ["string", "null"]},
+    "human_reviewed": {"type": "boolean"},
+    "reviewer": {"type": ["string", "null"]},
+    "disclosure_status": {
+      "type": "string",
+      "enum": ["REQUIRED", "NOT_REQUIRED", "UNDER_REVIEW"]
+    },
+    "notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

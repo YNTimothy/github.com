@@ -1,0 +1,112 @@
+schema_version: 1
+status: pilot
+pilot_calibration_days: 28
+score_range:
+  min: 0
+  max: 100
+
+decision_thresholds:
+  produce: 75
+  watch: 60
+  note: 初始观察阈值，不得替代硬性风险判断；校准前只作为决策辅助。
+
+# 每个维度先按 0—5 分打分，再归一化到权重分值。
+# 置信度单独记录，防止高权重但来源薄弱的选题被误判为确定结论。
+dimensions:
+  - id: relevance
+    name: 品牌与账号相关性
+    group: value
+    weight: 25
+    question: 能否自然连接账号定位、产品和受众？
+    anchors:
+      1: 关系牵强或只能借势蹭热度
+      3: 有明确关联但需要额外解释
+      5: 直接服务核心定位和长期内容承诺
+  - id: momentum
+    name: 传播势头
+    group: timing
+    weight: 15
+    question: 增长是否仍在加速，而不是已经见顶？
+    anchors:
+      1: 已明显衰退或只见旧闻转载
+      3: 有增长但持续性不确定
+      5: 多来源仍在增长且窗口明确
+  - id: demand
+    name: 受众需求
+    group: value
+    weight: 15
+    question: 搜索、提问和评论是否反映可识别需求？
+    anchors:
+      1: 只有围观数据，没有需求信号
+      3: 有零散问题但需要验证
+      5: 多个来源反复出现同一核心问题
+  - id: evidence
+    name: 证据充分度
+    group: evidence
+    weight: 15
+    question: 关键事实是否能被可靠来源或一级证据确认？
+    anchors:
+      1: 关键事实无法确认
+      3: 已有证据但仍有重要限制或缺口
+      5: 一级来源完整，主张与证据边界清楚
+  - id: content_gain
+    name: 内容增量
+    group: value
+    weight: 10
+    question: 能否提供新解释、案例、数据或方法？
+    anchors:
+      1: 只是复述热门内容
+      3: 有明确观点但差异化一般
+      5: 明显填补信息缺口并能被记住
+  - id: feasibility
+    name: 制作可行性
+    group: execution
+    weight: 10
+    question: 人员、素材、预算和工具能否满足时效？
+    anchors:
+      1: 无法在有效窗口内完成
+      3: 可行但依赖尚未确认的资源
+      5: 已有可复用资产和确定产能
+  - id: commercial_potential
+    name: 商业与传播潜力
+    group: value
+    weight: 10
+    question: 是否自然支持 CTA、转化或系列化？
+    anchors:
+      1: 与业务目标和后续内容均无连接
+      3: 存在间接转化或系列化可能
+      5: 能清楚衔接业务目标和系列内容
+
+confidence:
+  range: [0, 1]
+  labels:
+    low: 0.0
+    medium: 0.5
+    high: 0.8
+
+hard_filters:
+  - id: unverifiable_critical_fact
+    name: 关键事实无法验证
+  - id: rights_or_privacy_violation
+    name: 侵犯版权、隐私、肖像或商业秘密
+  - id: unlawful_or_platform_prohibited
+    name: 违法或明确违反适用平台规则
+  - id: real_world_harm
+    name: 可能引发人身、财产或公共安全伤害
+  - id: expired_window
+    name: 预计失效时间早于最低交付时间
+  - id: unreasonable_brand_link
+    name: 与账号定位缺乏合理关联
+
+calibration:
+  record_fields:
+    - predicted_score
+    - predicted_confidence
+    - decision
+    - actual_reach
+    - retention
+    - completion
+    - conversion
+    - business_outcome
+    - lessons
+  rule: 用至少 10 条完整案例再评估权重；不得只根据单条爆款改模型。

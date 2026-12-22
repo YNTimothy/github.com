@@ -1,0 +1,78 @@
+schema_version: 1
+
+# 角色、工具和责任只保留一份，主 SOP 引用本文件。
+roles:
+  radar_operator:
+    name: 雷达运营
+    tools:
+      - 官方 API/MCP
+      - RSS 与订阅源
+      - Browser
+      - Codex topic-radar
+      - 表格或数据库
+    boundaries:
+      - 不得绕过登录、验证码、访问控制或频率限制
+      - 必须记录采集时间、地区、登录上下文和原始快照
+  editor_in_chief:
+    name: 主编
+    tools:
+      - Codex
+      - 雷达简报与选题台账
+      - Spreadsheets
+    boundaries:
+      - 热度分不能替代事实判断
+      - 同一事件只签发优先角度，避免重复立项
+  fact_check_and_compliance:
+    name: 事实核查/合规
+    tools:
+      - 原始来源检索工具
+      - 官方数据库
+      - evidence.csv
+      - claims.csv
+      - rights.csv
+    boundaries:
+      - UGC 和榜单只能作为线索
+      - 发布前核对当时有效的平台规则与法律要求
+  producer:
+    name: 制片
+    tools:
+      - Codex storyboard-pack
+      - Imagegen
+      - Documents/PDF
+      - 素材库与授权系统
+      - Spreadsheets
+    boundaries:
+      - 品牌 Logo、产品图和事实性画面使用可核验原件
+      - AI 生成不得冒充真实拍摄、真实人物或事件现场
+  editor:
+    name: 剪辑
+    tools:
+      - 剪映专业版
+      - 品牌剪辑模板
+      - Codex jianying-handoff
+      - Computer Use
+      - ffprobe/ffmpeg
+    boundaries:
+      - Computer Use 只辅助可见的重复操作
+      - 不直接修改非公开剪映草稿内部文件
+      - 核心剪辑、字幕和最终导出必须人工复核
+  publishing_owner:
+    name: 发布负责人
+    tools:
+      - 平台官方客户端或创作者后台
+      - 经授权的 Browser/MCP
+      - Codex release-gate
+      - 发布台账
+    boundaries:
+      - 公开发布和定时发布必须获得明确授权
+      - 自动填写不得在批准前触发公开发布
+  data_analyst:
+    name: 数据分析
+    tools:
+      - 平台数据后台与导出报表
+      - Spreadsheets
+      - Codex analytics-review
+      - Visualize
+    boundaries:
+      - 不混用不同平台的指标定义
+      - 不用小样本直接把相关性断言为因果

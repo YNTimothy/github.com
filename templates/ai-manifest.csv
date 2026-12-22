@@ -1,0 +1,1 @@
+record_id,asset_id,tool_or_model,model_version,used_at,purpose,input_refs,data_classification,terms_reviewed,output_ref,output_sha256,human_edits,human_reviewed,reviewer,disclosure_status,notes

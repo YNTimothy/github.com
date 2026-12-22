@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/rights-record.schema.json",
+  "title": "素材权利记录",
+  "type": "object",
+  "required": [
+    "asset_id",
+    "asset_path",
+    "asset_type",
+    "rights_holder",
+    "license_type",
+    "allowed_platforms",
+    "allowed_territories",
+    "start_date",
+    "proof_ref",
+    "status"
+  ],
+  "properties": {
+    "asset_id": {"type": "string", "minLength": 1},
+    "asset_path": {"type": "string", "minLength": 1},
+    "asset_sha256": {
+      "type": ["string", "null"],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "asset_type": {
+      "type": "string",
+      "enum": ["video", "image", "audio", "music", "voice", "font", "logo", "likeness", "other"]
+    },
+    "rights_holder": {"type": "string", "minLength": 1},
+    "license_type": {"type": "string", "minLength": 1},
+    "allowed_platforms": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "allowed_territories": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "start_date": {"type": "string", "format": "date"},
+    "end_date": {"type": ["string", "null"], "format": "date"},
+    "allow_modification": {"type": ["boolean", "null"]},
+    "allow_ai_processing": {"type": ["boolean", "null"]},
+    "attribution_required": {"type": ["boolean", "null"]},
+    "proof_ref": {"type": "string", "minLength": 1},
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "VERIFIED", "RESTRICTED", "EXPIRED", "REVOKED"]
+    },
+    "notes": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

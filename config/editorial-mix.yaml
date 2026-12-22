@@ -1,0 +1,16 @@
+schema_version: 1
+
+# 初始配比用于防止雷达流量偏好挤压品牌和产品内容。
+# 前四周作为基线，之后依据业务结果调整，而不是追求固定比例。
+defaults:
+  review_cycle_days: 28
+  allocation_percent:
+    trend_and_timely: 30
+    evergreen_education: 25
+    product_and_proof: 25
+    brand_and_community: 10
+    experiment: 10
+  rules:
+    - 配比以周为窗口滚动检查，不要求每条内容严格按比例生产。
+    - 实验内容必须写明单一测试变量和成功指标。
+    - 产品或商业内容增加时，同步评估品牌与信任内容的供给。
