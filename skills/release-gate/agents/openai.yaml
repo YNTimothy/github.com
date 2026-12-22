@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Gate"
+  short_description: "Audit release artifacts, rights, subtitles, and media"
+  default_prompt: "Use $release-gate to run the pre-release audit and produce a gate record and evidence report."

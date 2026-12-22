@@ -545,9 +545,18 @@ AI 输出必须核查，AI 不得替代真实证据。涉及品牌 Logo、真实
 ## 15. 仓库文件索引
 
 - 配置：[config](./config/)
+- 已实现 Skills：[skills](./skills/)
 - 项目与产物模板：[templates](./templates/)
 - 数据 Schema：[schemas](./schemas/)
 - 验收检查表：[checklists](./checklists/)
 - 事故手册：[docs/incident-runbook.md](./docs/incident-runbook.md)
 - 协作规则：[CONTRIBUTING.md](./CONTRIBUTING.md)
 - 版本记录：[CHANGELOG.md](./CHANGELOG.md)
+
+Skill 实现状态：
+
+| Skill | 状态 | 说明 |
+|---|---|---|
+| `topic-radar` | 已实现 | 校验/去重信号，按评分配置计算，输出候选表、选题卡和雷达报告 |
+| `release-gate` | 已实现 | 核对 G1—G4、主张、权利、AI、字幕和媒体规格，输出 G5 报告与 `HOLD` 记录 |
+| `video-script`、`storyboard-pack`、`jianying-handoff`、`analytics-review` | 规划中 | 在真实试运行后分批实现，不把规划中的名称当作当前可用工具 |

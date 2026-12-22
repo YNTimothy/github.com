@@ -42,8 +42,10 @@
 | `radar/` | 信息源登记、监测词库及将来的标准化采集产物 |
 | `campaigns/` | 具体项目链接、文本记录和索引；大型媒体存放在受控素材库 |
 | `shared/` | 品牌资料、平台规则和跨项目资料 |
+| `skills/` | 已实现、可验证并纳入版本管理的两个 Codex Skills |
 | `docs/` | 专项运行手册 |
 | `scripts/` | 仓库校验和数据校验脚本 |
+| `tests/` | Skill 脚本的行为测试 |
 | `.github/` | Issue 表单、PR 模板和 CI |
 
 ## 开始一个项目
@@ -77,3 +79,10 @@ python scripts/validate_repo.py
 ```
 
 GitHub Actions 会在 PR、主分支更新和每周定时运行相同检查。
+
+## 已实现的 Skills
+
+- [topic-radar](./skills/topic-radar/SKILL.md)：校验并去重信号，按配置评分，输出选题卡、候选表和雷达报告。
+- [release-gate](./skills/release-gate/SKILL.md)：核对 G1—G4、主张、权利、AI 记录、字幕和媒体规格，生成 G5 `HOLD` 证据报告。
+
+`storyboard-pack`、`jianying-handoff`、`video-script`、`analytics-review` 目前仍是流程接口，尚未作为可执行 Skill 实现。

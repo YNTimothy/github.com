@@ -1,0 +1,27 @@
+campaign_id: YYYYMMDD_000
+owner: 待填写
+release_date: 2026-01-01
+
+required_prior_gates:
+  - G1
+  - G2
+  - G3
+  - G4
+
+media:
+  - ref: 06_exports/master_v01.mp4
+    platform: common
+    width: 1080
+    height: 1920
+    video_codec: h264
+    require_audio: true
+    min_duration_seconds: 15
+    max_duration_seconds: 60
+    loudness_lufs_target: -16
+    loudness_tolerance_lu: 1.0
+
+subtitles:
+  - ref: 02_script/subtitles_final.srt
+    max_lines: 2
+    max_line_chars: 18
+    max_chars_per_second: 18

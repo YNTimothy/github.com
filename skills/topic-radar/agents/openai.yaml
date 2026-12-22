@@ -1,0 +1,4 @@
+interface:
+  display_name: "Topic Radar"
+  short_description: "Ingest and score trend signals into topic radar reports"
+  default_prompt: "Use $topic-radar to evaluate the supplied signals and produce an evidence-backed topic radar report."

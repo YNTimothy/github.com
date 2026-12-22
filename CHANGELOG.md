@@ -30,6 +30,9 @@
 - 新增项目、选题卡、脚本、分镜、主张、权利、素材、AI、发布和事故模板。
 - 新增 G0—G5 检查表。
 - 新增 JSON Schema 和 `scripts/validate_repo.py` 自动校验。
+- 新增可执行 `topic-radar` Skill：信号校验去重、硬性阻断、时效判断、加权评分和雷达报告。
+- 新增可执行 `release-gate` Skill：G1—G4、主张、权利、AI、字幕、媒体规格、响度和证据报告检查。
+- 新增 Skill 行为测试，并在 GitHub Actions 中执行。
 
 ## v1.1 - 2026-12-20
 
