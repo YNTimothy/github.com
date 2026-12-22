@@ -3,7 +3,12 @@ name: Validate workflow repository
 on:
   pull_request:
   push:
-    branches: [main]
+    branches:
+      - main
+      - "docs/**"
+      - "feat/**"
+      - "fix/**"
+      - "ops/**"
   schedule:
     - cron: "15 1 * * 1"
   workflow_dispatch:
