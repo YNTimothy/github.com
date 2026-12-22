@@ -13,11 +13,12 @@ jobs:
   review-reminder:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements-dev.txt
       - name: Install reminder dependency
         run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - name: Find platform rules due for review
