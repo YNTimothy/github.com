@@ -6,7 +6,7 @@ Maintain this repository as the single source of truth for the short-video marke
 
 ## Required workflow
 
-1. Read [短视频宣发SOP.md](./短视频宣发SOP.md) and [CONTRIBUTING.md](./CONTRIBUTING.md) before structural changes.
+1. Read [短视频宣发SOP_v2.0.md](./短视频宣发SOP_v2.0.md) and [CONTRIBUTING.md](./CONTRIBUTING.md) before structural changes.
 2. Keep long-lived rules in the SOP, reusable information in `config/`, executable forms in `templates/` and `schemas/`, and acceptance checks in `checklists/`.
 3. Do not split the role and tool responsibility into separate duplicate tables. The main matrix is in SOP section 2; machine-readable role boundaries remain in `config/tooling.yaml`.
 4. Do not commit media files, Jianying project files, passwords, cookies, tokens, private keys, customer secrets, or unrestricted personal data.
@@ -15,6 +15,7 @@ Maintain this repository as the single source of truth for the short-video marke
 7. Use relative links for files inside this repository and keep all local Markdown link targets valid.
 8. When changing scoring, editorial mix, roles, gates, or data-governance rules, state the reason, expected impact, and verification method.
 9. Do not claim that GUI automation, GitHub, or a Skill can bypass source verification, rights checks, or explicit publication authority.
+10. Name the active SOP with its version, such as `短视频宣发SOP_v2.0.md`. Do not keep an unversioned copy in the repository or workspace root.
 
 ## Change boundaries
 

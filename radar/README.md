@@ -8,4 +8,4 @@
 
 原始采集产物应记录采集时间、地区、登录上下文、原始指标和快照路径。公开榜单和 UGC 只作为传播信号，不能自动证明事件或商业主张为真。
 
-正式执行标准见 [主 SOP](../短视频宣发SOP.md)，可用 [G0 检查表](../checklists/G0-radar.md) 和 [G1 检查表](../checklists/G1-topic.md) 验收。
+正式执行标准见 [主 SOP v2.0](../短视频宣发SOP_v2.0.md)，可用 [G0 检查表](../checklists/G0-radar.md) 和 [G1 检查表](../checklists/G1-topic.md) 验收。

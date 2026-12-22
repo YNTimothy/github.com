@@ -22,7 +22,7 @@ REQUIRED_FILES = [
     "AGENTS.md",
     "CONTRIBUTING.md",
     "CHANGELOG.md",
-    "短视频宣发SOP.md",
+    "短视频宣发SOP_v2.0.md",
     "config/accounts.example.yaml",
     "config/editorial-mix.yaml",
     "config/scoring.yaml",
@@ -228,14 +228,20 @@ def validate_repository_hygiene() -> None:
         if path.name in {".env", "cookies.txt", "credentials.json"}:
             error(f"Sensitive file must not be stored in Git: {relative}")
 
-    sop_path = ROOT / "短视频宣发SOP.md"
+    sop_path = ROOT / "短视频宣发SOP_v2.0.md"
     changelog_path = ROOT / "CHANGELOG.md"
+    unversioned_sop = ROOT / "短视频宣发SOP.md"
+    if unversioned_sop.exists():
+        error(
+            "Unversioned SOP copy is forbidden: use "
+            "短视频宣发SOP_v<major.minor>.md instead"
+        )
     if sop_path.is_file() and changelog_path.is_file():
         sop_text = sop_path.read_text(encoding="utf-8")
         changelog_text = changelog_path.read_text(encoding="utf-8")
         match = re.search(r"^\|\s*文档版本\s*\|\s*v([^（| ]+)", sop_text, re.MULTILINE)
         if not match:
-            error("短视频宣发SOP.md: unable to read document version")
+            error("短视频宣发SOP_v2.0.md: unable to read document version")
         elif f"## v{match.group(1)}" not in changelog_text:
             error(
                 "CHANGELOG.md: missing heading for current SOP version "
